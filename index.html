@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MercadoVeci - Tienda de Mercado en Línea</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+  <meta name="description" content="Prototipo de tienda en línea para puestos de mercado y bodegas del barrio: compra por categorías, panel del vendedor y modo de compra fácil.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -32,7 +34,7 @@
         <h1 class="screen-title">Puestos y Bodegas Hoy</h1>
 
         <div class="search-box">
-          <input type="text" id="searchInput" placeholder="Busca papa blanca, arroz, huevos..." autocomplete="off">
+          <input type="search" id="searchInput" aria-label="Buscar productos" placeholder="Busca papa blanca, arroz, huevos..." autocomplete="off">
           <ul id="autocompleteList" class="autocomplete-list"></ul>
         </div>
 
@@ -43,46 +45,57 @@
         </div>
 
         <!-- Tarjeta Puesto 1: Abierto -->
-        <article class="store-card" data-status="abierto">
+        <article class="store-card" data-status="abierto" data-abre="07:00" data-cierra="21:30" data-dias="0,1,2,3,4,5,6">
           <div class="store-top">
             <h2>Bodega Don Tito</h2>
             <span class="status-pill open">🟢 Abierto</span>
           </div>
           <p class="schedule-info">🕒 Abre: <strong>07:00</strong> • Cierra: <strong>21:30</strong></p>
           <p class="schedule-info">📅 Atiende: <strong>Lunes a Domingo</strong> (a 250 m)</p>
-          <div class="alert-red" role="alert">
+          <div class="alert-red solo-abierto" role="alert">
             <span>⚠️</span>
             <span>Quedan pocas unidades de leche fresca</span>
           </div>
-          <div class="card-actions">
+          <div class="card-actions solo-abierto">
             <button class="btn-primary" onclick="showToast('✅ Pedido rápido confirmado en Bodega Don Tito')">Confirmar pedido rápido</button>
           </div>
+          <div class="alert-red solo-cerrado" role="alert" hidden>
+            <span>⛔</span>
+            <span>Puesto cerrado en este horario</span>
+          </div>
+          <button class="btn-locked full-width solo-cerrado" disabled hidden>Cerrado</button>
         </article>
 
         <!-- Tarjeta Puesto 2: Cerrado -->
-        <article class="store-card store-closed" data-status="cerrado">
+        <article class="store-card store-closed" data-status="cerrado" data-abre="06:30" data-cierra="18:00" data-dias="0,2,3,4,5,6">
           <div class="store-top">
             <h2>Puesto Doña Rosa (Verduras)</h2>
             <span class="status-pill closed">🔴 Cerrado</span>
           </div>
           <p class="schedule-info">🕒 Abre: <strong>06:30</strong> • Cierra: <strong>18:00</strong></p>
           <p class="schedule-info">📅 Atiende: <strong>Martes a Domingo</strong> (Lunes cerrado)</p>
-          <div class="alert-red" role="alert">
+          <div class="alert-red solo-cerrado" role="alert">
             <span>⛔</span>
             <span>Puesto cerrado en este horario</span>
           </div>
-          <button class="btn-locked full-width" disabled>Abre mañana a las 06:30</button>
+          <button class="btn-locked full-width solo-cerrado" disabled>Abre mañana a las 06:30</button>
+          <button class="btn-outline full-width solo-abierto" hidden onclick="showToast('📋 Mostrando 24 productos de Doña Rosa')">Ver productos</button>
         </article>
 
         <!-- Tarjeta Puesto 3: Abierto -->
-        <article class="store-card" data-status="abierto">
+        <article class="store-card" data-status="abierto" data-abre="08:00" data-cierra="22:00" data-dias="1,2,3,4,5,6">
           <div class="store-top">
             <h2>Abarrotes El Casero</h2>
             <span class="status-pill open">🟢 Abierto</span>
           </div>
           <p class="schedule-info">🕒 Abre: <strong>08:00</strong> • Cierra: <strong>22:00</strong></p>
           <p class="schedule-info">📅 Atiende: <strong>Lunes a Sábado</strong> (a 400 m)</p>
-          <button class="btn-outline full-width" onclick="showToast('📋 Mostrando 32 productos de Abarrotes El Casero')">Ver productos</button>
+          <button class="btn-outline full-width solo-abierto" onclick="showToast('📋 Mostrando 32 productos de Abarrotes El Casero')">Ver productos</button>
+          <div class="alert-red solo-cerrado" role="alert" hidden>
+            <span>⛔</span>
+            <span>Puesto cerrado en este horario</span>
+          </div>
+          <button class="btn-locked full-width solo-cerrado" disabled hidden>Cerrado</button>
         </article>
       </div>
 
@@ -304,7 +317,7 @@
         <!-- Libro de reclamaciones -->
         <div class="easy-card complaint-box">
           <h2>📖 Libro de reclamaciones</h2>
-          <textarea id="complaintInput" rows="2" placeholder="Escribe aquí si hubo algún problema con tu pedido..."></textarea>
+          <textarea id="complaintInput" rows="2" aria-label="Detalle del reclamo" placeholder="Escribe aquí si hubo algún problema con tu pedido..."></textarea>
           <button class="btn-outline big-btn full-width" onclick="sendComplaint()">Registrar reclamo</button>
         </div>
 

@@ -1,3 +1,6 @@
+/* Lo que tiene el atributo hidden no se muestra, aunque otra regla le ponga display */
+[hidden] { display: none !important; }
+
 /* REGLA 60-30-10:
    60% Blanco (#FFFFFF)
    30% Verde (#1B7A43)

@@ -170,3 +170,61 @@ function sendComplaint() {
   input.value = '';
   showToast('📖 Reclamo registrado en el Libro de Reclamaciones');
 }
+
+// Estado real de cada puesto (abierto o cerrado) según la hora de Lima (UTC-5)
+const NOMBRES_DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+
+function horaDeLima() {
+  const ahora = new Date();
+  const utc = ahora.getTime() + ahora.getTimezoneOffset() * 60000;
+  return new Date(utc - 5 * 60 * 60000);
+}
+
+function aMinutos(hhmm) {
+  const [h, m] = hhmm.split(':').map(Number);
+  return h * 60 + m;
+}
+
+function textoProximaApertura(dias, diaHoy, minutoActual, abre, abreTexto) {
+  if (dias.includes(diaHoy) && minutoActual < abre) return `Abre hoy a las ${abreTexto}`;
+  for (let i = 1; i <= 7; i++) {
+    const dia = (diaHoy + i) % 7;
+    if (dias.includes(dia)) {
+      return i === 1 ? `Abre mañana a las ${abreTexto}` : `Abre el ${NOMBRES_DIAS[dia]} a las ${abreTexto}`;
+    }
+  }
+  return 'Sin horario';
+}
+
+function actualizarEstadoPuestos() {
+  const lima = horaDeLima();
+  const diaHoy = lima.getDay();
+  const minutoActual = lima.getHours() * 60 + lima.getMinutes();
+
+  document.querySelectorAll('.store-card[data-abre]').forEach(card => {
+    const dias = card.dataset.dias.split(',').map(Number);
+    const abre = aMinutos(card.dataset.abre);
+    const cierra = aMinutos(card.dataset.cierra);
+    const abierto = dias.includes(diaHoy) && minutoActual >= abre && minutoActual < cierra;
+
+    card.dataset.status = abierto ? 'abierto' : 'cerrado';
+    card.classList.toggle('store-closed', !abierto);
+
+    const pill = card.querySelector('.status-pill');
+    pill.className = 'status-pill ' + (abierto ? 'open' : 'closed');
+    pill.textContent = abierto ? '🟢 Abierto' : '🔴 Cerrado';
+
+    card.querySelectorAll('.solo-abierto').forEach(el => { el.hidden = !abierto; });
+    card.querySelectorAll('.solo-cerrado').forEach(el => { el.hidden = abierto; });
+
+    const boton = card.querySelector('.btn-locked');
+    if (boton) boton.textContent = textoProximaApertura(dias, diaHoy, minutoActual, abre, card.dataset.abre);
+  });
+
+  // Vuelve a aplicar el filtro que esté elegido
+  const chipActivo = document.querySelector('.filters-row .chip.active-chip');
+  if (chipActivo) chipActivo.click();
+}
+
+actualizarEstadoPuestos();
+setInterval(actualizarEstadoPuestos, 60000);
