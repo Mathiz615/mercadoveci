@@ -1,6 +1,6 @@
 # MercadoVeci
 
-Tienda en línea para que los puestos de mercado y las bodegas del barrio vendan por internet. Lo hice para el curso de Interacción Humano-Computador (IHC) en la UPC.
+Prototipo de tienda en línea para que los puestos de mercado y las bodegas del barrio vendan por internet. Lo hice para el curso de Interacción Humano-Computador (IHC) en la UPC.
 
 **Ver la página:** https://mathiz615.github.io/mercadoveci/
 

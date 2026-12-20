@@ -196,9 +196,9 @@
           </div>
         </div>
 
-        <!-- Seguimiento del producto -->
+        <!-- Seguimiento del pedido -->
         <div class="card-box">
-          <h2>Seguimiento del producto</h2>
+          <h2>Seguimiento del pedido</h2>
           <p class="schedule-info">Pedido #104 • Carla Quispe • 19:40</p>
           <div class="status-steps">
             <button class="step-btn active-step" onclick="setStep(this)">Recibido</button>
@@ -259,15 +259,15 @@
         <!-- Botones de accesibilidad -->
         <div class="a11y-toolbar">
           <button class="a11y-btn" onclick="toggleLargeText()">A+ Letra</button>
-          <button class="a11y-btn" onclick="toggleContrast()">◐ Contraste</button>
+          <button class="a11y-btn" onclick="toggleContrast()">🌓 Contraste</button>
           <button class="a11y-btn" onclick="readAloud()">🔊 Escuchar</button>
         </div>
 
         <!-- Tarjeta de Compra Realizada (Clic para ver detalles, editar o confirmar) -->
-        <div class="easy-card purchase-summary-card" id="purchaseCard" onclick="togglePurchaseDetails()">
+        <div class="easy-card purchase-summary-card" id="purchaseCard" role="button" tabindex="0" aria-expanded="false" aria-controls="purchaseDetails" onclick="togglePurchaseDetails()" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); togglePurchaseDetails(); }">
           <div class="summary-header">
             <div>
-              <span class="summary-tag">🧾 Compra realizada • Toca para ver detalles</span>
+              <span class="summary-tag">🧾 Tu pedido • Toca para ver detalles</span>
               <h2 id="summaryMainTitle">Pedido #104 - Total: S/ 16.00</h2>
               <p class="schedule-info">Bodega Don Tito • 3 productos</p>
             </div>

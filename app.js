@@ -108,6 +108,7 @@ function togglePurchaseDetails() {
   const icon = document.getElementById('expandIcon');
   const isHidden = details.classList.toggle('hidden');
   icon.textContent = isHidden ? '▼' : '▲';
+  document.getElementById('purchaseCard').setAttribute('aria-expanded', String(!isHidden));
 }
 
 function editOrangeQty() {
