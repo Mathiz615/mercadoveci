@@ -4,6 +4,8 @@ Tienda en línea para que los puestos de mercado y las bodegas del barrio vendan
 
 **Ver la página:** https://mathiz615.github.io/mercadoveci/
 
+![Captura de la página](captura.png)
+
 ## Qué tiene
 
 **Para clientes**
